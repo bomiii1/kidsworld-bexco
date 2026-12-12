@@ -1,0 +1,53 @@
+/* 놀이공원형(park) 관리자 — 사이트와 같은 하늘 · 산호 · 파랑 · 해 색 */
+:root {
+  --navy: #26264A; --purple: #2E5BDB; --coral: #E5505F; --mint: #3FAE5A; --yellow: #FFF1C4;
+  --ink: #26264A; --ink-2: #55557A; --ink-3: #8C8CA8; --line: #EAE3D3; --bg: #FFFBF1; --card: #fff;
+  --ky: #FFC83D; --kg: #2E5BDB; --kg-d: #1D3FA6; --kg-soft: #E3F4FD;
+}
+body.pk { background: var(--bg); }
+.pk .btn { border-radius: 10px; }
+.pk .btn.primary { background: var(--kg); border-color: var(--kg); box-shadow: 0 3px 0 var(--kg-d); }
+.pk .btn.primary:hover { background: var(--kg-d); border-color: var(--kg-d); }
+.pk .login { background: #7FCDF4 url("img/hero-scene.svg") center bottom / cover no-repeat; }
+.pk .login-box { border: 0; border-radius: 22px; box-shadow: 0 10px 0 rgba(0, 0, 0, .08), 0 20px 50px -20px rgba(38, 38, 74, .5); }
+.pk .side { box-shadow: none; border: 1.5px solid var(--line); border-radius: 22px; }
+.pk .brand span { font-family: "Noto Sans KR", sans-serif; font-weight: 800; font-size: 19px; }
+.pk .side nav a { border-radius: 10px; }
+.pk .side nav a:hover { background: var(--kg-soft); color: var(--ink); }
+.pk .side nav a.on { background: var(--kg); color: #fff; font-weight: 800; }
+.pk .side nav .cnt { background: #FF6F7D; color: #fff; }
+.pk .side-foot a:hover, .pk .side-foot button:hover { color: var(--kg); }
+.pk .bar h1 { font-family: "Noto Sans KR", sans-serif; font-weight: 800; font-size: 26px; }
+.pk .card, .pk .stat, .pk .q { box-shadow: none; border: 1.5px solid var(--line); border-radius: 18px; background: #fff; }
+.pk .card h2 { font-family: "Noto Sans KR", sans-serif; font-weight: 800; font-size: 21px; }
+.pk .stat:nth-child(4n+1) .v { color: #E5505F; }
+.pk .stat:nth-child(4n+2) .v { color: #2E5BDB; }
+.pk .stat:nth-child(4n+3) .v { color: #C98A00; }
+.pk .stat:nth-child(4n+4) .v { color: #2C8C45; }
+.pk .item { background: #FFFDF7; border: 1.5px solid var(--line); border-radius: 14px; }
+.pk .f input[type=text], .pk .f input[type=number], .pk .f input[type=date], .pk .f input[type=time], .pk .f input[type=url], .pk .f select, .pk .f textarea, .pk .inp, .pk .slot select { border-radius: 10px; }
+.pk .f input:focus, .pk .f select:focus, .pk .f textarea:focus, .pk .inp:focus { border-color: var(--kg); }
+.pk .tag.g { background: #E0F4E3; color: #2C8C45; }
+.pk .tag.c { background: #FFE4E7; color: #E5505F; }
+.pk .tag.p { background: #FFF1C4; color: #8A6400; }
+.pk .star.on { color: var(--ky); }
+.pk .toggle input { accent-color: var(--kg); }
+.pk .qfilter button { border-radius: 8px; }
+.pk .qfilter button.on { background: var(--ink); border-color: var(--ink); }
+.pk .guide li::before { background: var(--ky); color: var(--ink); }
+.pk .callout { background: var(--yellow); border-color: #FBE3A0; color: var(--ink); }
+.pk .add { color: var(--kg); }
+.pk .map-items button { border-radius: 10px; }
+.pk .map-items button.on { border-color: var(--kg); background: var(--kg-soft); }
+.pk .modal-box { border-radius: 20px; }
+.pk .kwpin.c-에어바운스 { background: #FF6F7D; color: #fff; }
+.pk .kwpin.c-놀이기구 { background: #2E5BDB; color: #fff; }
+.pk .kwpin.c-놀이시설 { background: #FFC83D; color: #26264A; }
+.pk .kwpin.c-체험 { background: #3FAE5A; color: #fff; }
+.pk .kwpin.c-RC { background: #8A6BE0; color: #fff; }
+.pk .kwpin.c-게임 { background: #FF9A3C; color: #fff; }
+.pk .kwpin-active path { fill: #FF6F7D; }
+@media (max-width: 900px) { .pk .side { border-radius: 0 22px 22px 0; } }
+
+/* 글꼴: Noto Sans KR로 통일 */
+body, input, button, select, textarea { font-family: "Noto Sans KR", -apple-system, sans-serif; }

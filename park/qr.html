@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>현장 안내 QR 인쇄 | 상상체험 키즈월드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+  <style>
+    :root { --ink: #26264A; --ink-2: #55557A; --line: #E5E8EF; --blue: #2E5BDB; --coral: #FF6F7D; --sun: #FFC83D; --orange: #FF9A3C; --paper: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 500 15px/1.6 "Noto Sans KR", sans-serif; color: var(--ink); background: #EEF2F7; word-break: keep-all; }
+    .tool { max-width: 760px; margin: 24px auto; padding: 22px 24px; background: #fff; border-radius: 18px; border: 1.5px solid var(--line); }
+    .tool h1 { margin: 0 0 6px; font: 800 26px/1.2 "Noto Sans KR", sans-serif; }
+    .tool p { margin: 0 0 12px; color: var(--ink-2); }
+    .tool label { display: grid; gap: 6px; font-weight: 800; }
+    .tool input { height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); font: inherit; }
+    .tool .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tool select { height: 42px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--line); font: inherit; font-weight: 700; }
+    .btn { height: 42px; padding: 0 18px; border-radius: 10px; border: 0; font: inherit; font-weight: 800; cursor: pointer; background: #EEF1F6; color: var(--ink); }
+    .btn.blue { background: var(--blue); color: #fff; }
+    .warn { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #FFF1C4; font-size: 14px; font-weight: 700; }
+    .warn[hidden] { display: none; }
+
+    /* 인쇄용 포스터 (A4 세로) */
+    .poster { width: 210mm; min-height: 297mm; margin: 0 auto 40px; padding: 16mm 14mm; background: #7FCDF4 linear-gradient(rgba(18,22,52,.45), rgba(18,22,52,.6)), url("https://tong.visitkorea.or.kr/cms/resource/31/3083431_image2_1.jpg") center / cover no-repeat; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .12); }
+    .poster .logo { height: 22mm; background: #fff; padding: 3mm 6mm; border-radius: 6mm; }
+    .poster .k { margin: 8mm 0 0; display: inline-block; padding: 2mm 6mm; border-radius: 10mm; background: #fff; color: var(--blue); font-weight: 800; font-size: 5mm; }
+    .poster h2 { margin: 5mm 0 0; font: 900 17mm/1.1 "Noto Sans KR", sans-serif; color: #fff; }
+    .poster h2 span { display: block; font-size: .45em; color: #FFC83D; margin-bottom: 1.5mm; }
+    .poster .sub { margin: 4mm 0 0; font-size: 6mm; font-weight: 700; color: #fff; }
+    .qr-card { margin-top: 9mm; padding: 7mm; background: #fff; border-radius: 8mm; box-shadow: 0 2mm 0 rgba(0, 0, 0, .1); }
+    .qr-card svg, .qr-card img { display: block; width: 78mm; height: 78mm; }
+    .qr-card p { margin: 4mm 0 0; font: 800 7mm/1.2 "Noto Sans KR", sans-serif; color: var(--coral); }
+    .items { display: flex; gap: 4mm; margin-top: 8mm; }
+    .items span { padding: 3mm 5mm; border-radius: 4mm; background: #fff; font-weight: 800; font-size: 4.6mm; }
+    .poster .url { margin-top: 6mm; font-size: 3.4mm; color: var(--ink); background: rgba(255, 255, 255, .8); padding: 1.5mm 4mm; border-radius: 3mm; word-break: break-all; }
+    .poster.small { width: 100mm; min-height: 140mm; padding: 8mm 6mm; }
+    .poster.small .logo { height: 11mm; padding: 1.5mm 3mm; border-radius: 3mm; }
+    .poster.small .k { margin-top: 4mm; font-size: 3mm; }
+    .poster.small h2 { font-size: 10mm; }
+    .poster.small .sub { font-size: 3.4mm; margin-top: 2mm; }
+    .poster.small .qr-card { margin-top: 5mm; padding: 4mm; border-radius: 4mm; }
+    .poster.small .qr-card svg { width: 44mm; height: 44mm; }
+    .poster.small .qr-card p { font-size: 4mm; margin-top: 2mm; }
+    .poster.small .items { gap: 2mm; margin-top: 4mm; }
+    .poster.small .items span { font-size: 2.8mm; padding: 1.5mm 2.5mm; border-radius: 2mm; }
+    .poster.small .url { font-size: 2.2mm; margin-top: 3mm; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .tool { display: none; }
+      .poster { margin: 0; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <section class="tool">
+    <h1>현장 안내 QR 만들기</h1>
+    <p>행사장에 붙일 QR 안내문이에요. 휴대폰으로 찍으면 <b>현장 안내 페이지</b>가 열려요.</p>
+    <label>QR에 넣을 주소<input id="url" type="url" spellcheck="false"></label>
+    <div class="warn" id="warn" hidden>지금 주소는 이 컴퓨터에서만 열려요. 사이트를 인터넷에 올린 뒤, 올린 주소의 <b>park/here.html</b>을 넣어주세요.</div>
+    <div class="row">
+      <select id="size" aria-label="크기"><option value="a4">A4 포스터</option><option value="small">작은 안내판 (10×14cm)</option></select>
+      <button class="btn blue" id="print">인쇄하기</button>
+      <button class="btn" id="png">QR 이미지 저장</button>
+      <button class="btn" id="open">주소 열어보기</button>
+    </div>
+  </section>
+
+  <div class="poster" id="poster">
+    <img class="logo" src="../assets/img/logo.png" alt="상상체험 키즈월드">
+    <span class="k">휴대폰 카메라로 찍어보세요</span>
+    <h2><span>키즈월드</span>현장 안내</h2>
+    <p class="sub">지도 · 화장실 · 기구 찾기를 한눈에</p>
+    <div class="qr-card"><div id="qr"></div><p>여기를 찍어요!</p></div>
+    <div class="items"><span>놀이 지도</span><span>기구 찾기</span><span>이용수칙</span><span>도움 요청</span></div>
+    <span class="url" id="urlText"></span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    (function () {
+      const $ = (s) => document.querySelector(s);
+      const KEY = "kw_qr_url";
+      const def = new URL("here.html", location.href).href;
+      $("#url").value = localStorage.getItem(KEY) || def;
+      function draw() {
+        const u = $("#url").value.trim() || def;
+        localStorage.setItem(KEY, u);
+        $("#warn").hidden = !/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])/.test(u);
+        $("#urlText").textContent = u;
+        if (!window.qrcode) { $("#qr").textContent = "QR을 만들 수 없어요. 인터넷 연결을 확인해 주세요."; return; }
+        const q = qrcode(0, "M");
+        q.addData(u);
+        q.make();
+        $("#qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+      }
+      $("#url").addEventListener("input", draw);
+      $("#size").addEventListener("change", (e) => $("#poster").classList.toggle("small", e.target.value === "small"));
+      $("#print").addEventListener("click", () => window.print());
+      $("#open").addEventListener("click", () => window.open($("#url").value.trim() || def, "_blank"));
+      $("#png").addEventListener("click", () => {
+        const svg = $("#qr svg");
+        if (!svg) return;
+        const img = new Image(), n = 1000;
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = c.height = n + 80;
+          const x = c.getContext("2d");
+          x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+          x.drawImage(img, 40, 40, n, n);
+          const a = document.createElement("a");
+          a.href = c.toDataURL("image/png"); a.download = "kidsworld-qr.png"; a.click();
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      });
+      draw();
+    })();
+  </script>
+</body>
+</html>

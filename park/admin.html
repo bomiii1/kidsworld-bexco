@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>관리자 | 상상체험 키즈월드</title>
+  <link rel="stylesheet" href="../assets/css/admin.css?v=15">
+  <link rel="stylesheet" href="../assets/css/map.css?v=9">
+  <link rel="stylesheet" href="../assets/css/kids-admin.css?v=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="admin-theme.css?v=4">
+</head>
+<body class="kids pk">
+  <!-- 로그인 -->
+  <section class="login" id="login" hidden>
+    <form class="login-box" id="loginForm">
+      <div class="brand"><img src="../assets/img/logo.png" alt=""> <span>키즈월드 <b>관리자</b></span></div>
+      <p class="mode" id="modeNote"></p>
+      <label id="emailWrap" hidden>관리자 이메일<input type="email" id="email" autocomplete="username"></label>
+      <label>비밀번호<input type="password" id="pw" autocomplete="current-password" required autofocus></label>
+      <button class="btn primary" type="submit">로그인</button>
+      <p class="err" id="loginErr"></p>
+      <a href="index.html" class="back">← 사이트로 돌아가기</a>
+    </form>
+  </section>
+
+  <!-- 관리자 -->
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <a class="brand" href="#dash"><span class="hide-m">상상체험 </span>키즈월드 <b>관리자</b></a>
+      <nav class="top-links">
+        <a href="index.html" target="_blank">사이트 보기 ↗</a>
+        <a href="here.html" target="_blank" class="hide-m">현장 안내(QR) ↗</a>
+        <a href="qr.html" target="_blank" class="hide-m">QR 인쇄 ↗</a>
+        <a href="#settings">설정</a>
+        <button id="logout">로그아웃</button>
+      </nav>
+    </header>
+    <main class="main">
+      <header class="bar" id="bar">
+        <a class="back" href="#dash" aria-label="홈으로">‹ 홈</a>
+        <h1 id="panelTitle"></h1>
+        <span class="dirty" id="dirty"></span>
+        <a class="btn primary sm pv" href="index.html" target="_blank">미리보기 ↗</a>
+      </header>
+      <div class="panel" id="panel"></div>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden><div class="modal-box">
+    <header><h2 id="modalTitle"></h2><button class="x" data-close>✕</button></header>
+    <div class="modal-body" id="modalBody"></div>
+    <footer><button class="btn" data-close>취소</button><button class="btn primary" id="modalOk">확인</button></footer>
+  </div></div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>window.KW_BASE = "../";</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../data/config.js?v=6"></script>
+  <script src="../data/default.js?v=15"></script>
+  <script src="../assets/js/store.js?v=22"></script>
+  <script src="../assets/js/map.js?v=8"></script>
+  <script src="../assets/js/admin.js?v=26"></script>
+</body>
+</html>

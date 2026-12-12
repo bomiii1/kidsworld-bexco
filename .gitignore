@@ -1,0 +1,20 @@
+# 맥 시스템 파일
+.DS_Store
+
+# 시안(디자인 비교용) 파일 — 배포하지 않음
+park/*-options.html
+season-options.html
+designs.html
+map-review.html
+styleguide.html
+
+# 예전 버전 폴더
+v1/
+v2/
+v3/
+k1/
+k2/
+k3/
+
+# 테스트용 임시 파일
+park/_admin-test.html

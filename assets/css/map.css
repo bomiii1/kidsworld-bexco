@@ -1,0 +1,74 @@
+/* 시설 지도 (사이트 · 관리자 공용) */
+.kwmap { position: relative; border-radius: 20px; border: 1px solid #ece6de; background: #fffaf5; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.kwmap-view { position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; }
+.kwmap.picker .kwmap-view { cursor: crosshair; }
+.kwmap-view:active { cursor: grabbing; }
+.kwmap-stage { position: relative; width: 100%; transform-origin: 0 0; will-change: transform; }
+.kwmap-stage img { display: block; width: 100%; height: auto; pointer-events: none; transition: filter .45s ease; }
+/* 평소엔 밝게, 핀을 고르면(또는 화장실·쉼터처럼 모아 보기) 지도를 살짝 흐리게 덮어서 핀이 잘 보이게 */
+.kwmap-stage::before { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .5); pointer-events: none; opacity: 0; transition: opacity .45s ease; }
+.kwmap.picked .kwmap-stage img, .kwmap:has(.kwpin.dim) .kwmap-stage img { filter: saturate(.55); }
+.kwmap.picked .kwmap-stage::before, .kwmap:has(.kwpin.dim) .kwmap-stage::before { opacity: 1; }
+
+/* 기구 핀 (번호) */
+.kwpin {
+  position: absolute; width: 26px; height: 26px; margin: 0; padding: 0;
+  transform: translate(-50%, -50%) scale(var(--inv, 1));
+  border-radius: 50%; border: 2.5px solid #fff; background: #2a2d5e; color: #fff;
+  font: 800 11.5px/1 "Pretendard Variable", Pretendard, sans-serif;
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 3px 8px rgba(42, 45, 94, .28); transition: transform .15s;
+}
+.kwpin span { pointer-events: none; }
+.kwpin:hover, .kwpin.on { transform: translate(-50%, -50%) scale(calc(var(--inv, 1) * 1.3)); z-index: 3; }
+/* 고른 핀: 반짝반짝 빛나요 */
+.kwpin.on { outline: none; }
+.kwmap.picked .kwpin.on { z-index: 4; animation: kwglow 1.4s ease-in-out infinite; }
+.kwmap.picked .kwpin.on::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 3px solid rgba(255, 194, 26, .95); pointer-events: none; animation: kwring 1.4s ease-out infinite; }
+@keyframes kwglow {
+  0%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 10px 3px rgba(255, 194, 26, .7); }
+  50% { box-shadow: 0 0 0 3px #fff, 0 0 22px 10px rgba(255, 194, 26, 1); }
+}
+@keyframes kwring { from { transform: scale(1); opacity: 1; } to { transform: scale(2.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .kwmap.picked .kwpin.on { animation: none; box-shadow: 0 0 0 3px #fff, 0 0 16px 6px rgba(255, 194, 26, .9); }
+  .kwmap.picked .kwpin.on::after { animation: none; opacity: 0; }
+}
+/* 편의 · 휴게 핀 (작은 네모) */
+.kwpin.place { width: 18px; height: 18px; border-radius: 6px; background: #2a2d5e; border-width: 2px; }
+.kwpin.dim { opacity: .25; }
+/* 지도 색: 사이트의 분류 색과 맞춤 */
+.kwpin.c-에어바운스, .kwpin.c-RC { background: #ff6f91; }
+.kwpin.c-놀이기구, .kwpin.c-체험 { background: #3ec4a4; }
+.kwpin.c-놀이시설, .kwpin.c-게임 { background: #f4b829; color: #23253f; }
+
+/* 현재 기구 (큰 핀) */
+.kwpin-active { position: absolute; z-index: 4; transform: translate(-50%, -100%) scale(var(--inv, 1)); transform-origin: 50% 100%; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.kwpin-active svg { width: 40px; height: 52px; filter: drop-shadow(0 4px 6px rgba(42, 45, 94, .3)); animation: kwbob 1.6s ease-in-out infinite; }
+.kwpin-active path { fill: #ff6f91; }
+.kwpin-active circle { fill: #fff; }
+.kwpin-active b { order: -1; margin-bottom: 4px; background: #2a2d5e; color: #fff; font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+@keyframes kwbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .kwpin-active svg { animation: none; } }
+
+/* 확대 · 축소 버튼 */
+.kwmap-ctrl { position: absolute; right: 14px; top: 14px; z-index: 6; display: flex; flex-direction: column; background: #fff; border: 1px solid #ece6de; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(42, 45, 94, .12); }
+.kwmap-ctrl button { width: 40px; height: 40px; font-size: 20px; font-weight: 700; color: #2a2d5e; background: #fff; border: 0; cursor: pointer; }
+.kwmap-ctrl button + button { border-top: 1px solid #ece6de; }
+.kwmap-ctrl button:hover { background: #fff3f6; }
+
+/* 말풍선 */
+.kwmap-tip { position: absolute; z-index: 7; transform: translate(-50%, calc(-100% - 16px)); background: #fff; border-radius: 12px; padding: 10px 14px; box-shadow: 0 8px 24px rgba(42, 45, 94, .22); min-width: 120px; text-align: center; pointer-events: auto; }
+.kwmap-tip::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: #fff; transform: translateX(-50%) rotate(45deg); }
+.kwmap-tip b { display: block; font-size: 14.5px; font-weight: 800; color: #23253f; white-space: nowrap; }
+.kwmap-tip span { display: block; font-size: 12.5px; color: #8b8ea3; }
+.kwmap-tip a { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 700; color: #ec4f78; }
+.kwmap-tip.below { transform: translate(-50%, 14px); }
+.kwmap-tip.below::after { bottom: auto; top: -6px; }
+@media (max-width: 600px) {
+  .kwpin { width: 19px; height: 19px; font-size: 9px; border-width: 2px; }
+  .kwpin.place { width: 13px; height: 13px; border-radius: 4px; border-width: 1.5px; }
+  .kwpin-active svg { width: 30px; height: 39px; }
+  .kwpin-active b { font-size: 11.5px; padding: 4px 8px; }
+  .kwmap-ctrl button { width: 34px; height: 34px; font-size: 17px; }
+}

@@ -1,0 +1,50 @@
+/* 키즈 시안 관리자 공통 — 노랑 · 초록, 둥근 떠 있는 사이드바 */
+:root {
+  --navy: #2f2b24; --purple: #1a8a4b; --coral: #d9534f; --mint: #1a8a4b; --yellow: #fff3d9;
+  --ink: #2f2b24; --ink-2: #5c574d; --ink-3: #9a9384; --line: #efe6d3; --bg: #fff8ea; --card: #fff;
+  --ky: #f6a623; --kg: #1a8a4b; --kg-d: #11703a; --kg-soft: #e3f3e8;
+}
+body.kids { background: var(--bg); }
+.kids .btn { border-radius: 999px; }
+.kids .btn.primary { background: var(--kg); border-color: var(--kg); }
+.kids .btn.primary:hover { background: var(--kg-d); border-color: var(--kg-d); }
+.kids .login { background: linear-gradient(160deg, #ffd25c, #9fd88a); }
+.kids .login-box { border: 0; border-radius: 30px; box-shadow: 0 20px 50px -20px rgba(60, 45, 15, .45); }
+.kids .brand { display: flex; align-items: center; gap: 8px; }
+.kids .brand img { height: 34px; }
+.kids .login .brand img { height: 46px; }
+
+.kids .app { grid-template-columns: 260px 1fr; }
+.kids .side { margin: 14px; height: calc(100vh - 28px); top: 14px; border-radius: 28px; background: #fff; color: var(--ink); box-shadow: 0 16px 40px -20px rgba(80, 60, 20, .4); }
+.kids .side nav .grp { color: var(--ink-3); }
+.kids .side nav a { color: var(--ink-2); border-radius: 999px; padding: 10px 16px; }
+.kids .side nav a:hover { background: var(--yellow); color: var(--ink); }
+.kids .side nav a.on { background: var(--kg); color: #fff; }
+.kids .side nav .cnt { background: var(--ky); color: var(--ink); }
+.kids .side-foot { color: var(--ink-3); }
+.kids .side-foot a:hover, .kids .side-foot button:hover { color: var(--kg); }
+
+.kids .bar { background: color-mix(in srgb, var(--bg) 92%, transparent); border: 0; }
+.kids .card, .kids .stat, .kids .q { border: 0; border-radius: 26px; box-shadow: 0 12px 30px -18px rgba(80, 60, 20, .35); }
+.kids .stat:nth-child(odd) .v { color: var(--kg); }
+.kids .stat:nth-child(even) .v { color: #d98a06; }
+.kids .item { border: 0; background: #fffaf0; border-radius: 18px; }
+.kids .f input[type=text], .kids .f input[type=number], .kids .f input[type=date], .kids .f input[type=time], .kids .f input[type=url], .kids .f select, .kids .f textarea, .kids .inp, .kids .slot select { border-radius: 14px; background: #fffdf7; }
+.kids .f input:focus, .kids .f select:focus, .kids .f textarea:focus, .kids .inp:focus { border-color: var(--kg); }
+.kids .tag.g { background: var(--kg-soft); color: var(--kg-d); }
+.kids .tag.c { background: #ffe9e4; color: #c0463b; }
+.kids .tag.p { background: var(--yellow); color: #b5730a; }
+.kids .star.on { color: var(--ky); }
+.kids .toggle input { accent-color: var(--kg); }
+.kids .qfilter button.on { background: var(--kg); border-color: var(--kg); }
+.kids .guide li::before { background: var(--ky); color: var(--ink); }
+.kids .callout { background: var(--yellow); border-color: #f5dfae; }
+.kids .modal-box { border-radius: 28px; }
+.kids .add { color: var(--kg); }
+.kids .map-items button { border-radius: 14px; }
+.kids .map-items button.on { border-color: var(--kg); background: var(--kg-soft); }
+.kids .kwpin.c-에어바운스, .kids .kwpin.c-RC { background: var(--ky); color: var(--ink); }
+.kids .kwpin.c-놀이기구, .kids .kwpin.c-체험 { background: var(--kg); }
+.kids .kwpin.c-놀이시설, .kids .kwpin.c-게임 { background: #f08a3c; }
+.kids .kwpin-active path { fill: var(--kg); }
+@media (max-width: 900px) { .kids .side { margin: 0; height: 100vh; top: 0; border-radius: 0 28px 28px 0; } }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>상상체험 키즈월드</title>
+  <meta name="description" content="부산 벡스코 제2전시장 3층 실내 놀이터, 상상체험 키즈월드. 놀이 지도, 놀이시설, 이용요금과 오시는 길을 안내해 드려요.">
+  <meta property="og:title" content="상상체험 키즈월드">
+  <meta property="og:description" content="온 가족이 함께 하루를 보내는 실내 놀이터">
+  <meta name="theme-color" content="#7FCDF4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../assets/css/map.css?v=9">
+  <link rel="stylesheet" href="park.css?v=68">
+</head>
+<body class="park">
+  <a class="skip" href="#view">본문 바로가기</a>
+  <div id="notice"></div>
+
+  <header class="gnb" id="header">
+    <div class="gnb-in">
+      <a href="#/" class="logo" aria-label="상상체험 키즈월드 홈"><img src="../assets/img/logo.png" alt="상상체험 키즈월드"></a>
+      <nav class="menu" id="nav" aria-label="주 메뉴">
+        <div class="mi">
+          <a href="#/about" class="mt" data-nav="about">키즈월드</a>
+          <div class="sub"><a href="#/about">키즈월드 소개</a><a href="#/news">공지사항</a></div>
+        </div>
+        <div class="mi">
+          <a href="#/guide" class="mt" data-nav="guide">이용안내</a>
+          <div class="sub"><a href="#/guide">운영 · 요금</a><a href="#/guide/way">오시는 길 · 주차</a><a href="#/guide/rules">이용수칙 · 준비물</a><a href="#/guide/group">단체 방문</a></div>
+        </div>
+        <div class="mi">
+          <a href="#/map" class="mt" data-nav="map rides rest">놀이 · 시설</a>
+          <div class="sub"><a href="#/map">놀이 지도</a><a href="#/rides">놀이시설</a><a href="#/rest">쉼터 · 편의시설</a></div>
+        </div>
+        <div class="mi">
+          <a href="#/news" class="mt" data-nav="news qna">소식 · 문의</a>
+          <div class="sub"><a href="#/news">공지사항</a><a href="#/qna">자주 묻는 질문</a><a href="#/qna/board">질문 게시판</a><a href="#/qna/write">질문 남기기</a></div>
+        </div>
+      </nav>
+      <a class="btn-ticket" data-ticket target="_blank" rel="noopener">예매하기</a>
+      <button class="burger" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <div class="ticker" id="ticker"></div>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a href="#/" class="logo"><img src="../assets/img/logo.png" alt="상상체험 키즈월드"></a>
+      <div class="foot-info" id="footInfo"></div>
+      <nav class="foot-links">
+        <a href="#/news">공지사항</a><a href="#/guide">이용안내</a><a href="#/guide/rules">이용수칙</a><a href="#/qna">자주 묻는 질문</a><a href="here.html">현장 안내</a><a href="admin.html">관리자</a><a href="../designs.html">다른 디자인</a>
+      </nav>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="빠른 메뉴">
+    <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+    <a href="#/map" data-tab="map"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>지도</a>
+    <a href="#/rides" data-tab="rides"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="7"/><path d="M12 4v14M5 11h14M7 7l10 8M17 7L7 15M8 22l4-4 4 4"/></svg>놀이시설</a>
+    <a href="#/guide" data-tab="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6"/></svg>이용안내</a>
+    <a href="#/qna" data-tab="qna"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4V6a1 1 0 0 1 1-1z"/></svg>문의</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>window.KW_BASE = "../";</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../data/config.js?v=6"></script>
+  <script src="../data/default.js?v=15"></script>
+  <script src="../assets/js/store.js?v=22"></script>
+  <script src="../assets/js/map.js?v=8"></script>
+  <script src="hero-art.js?v=2"></script>
+  <script src="park.js?v=47"></script>
+</body>
+</html>
