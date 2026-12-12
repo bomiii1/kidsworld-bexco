@@ -8,52 +8,11 @@
   <meta property="og:title" content="상상체험 키즈월드">
   <meta property="og:description" content="온 가족이 함께 하루를 보내는 실내 놀이터">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#2a2d5e">
-  <link rel="stylesheet" href="assets/css/style.css?v=10">
-  <link rel="stylesheet" href="assets/css/map.css?v=9">
+  <!-- 지금 사이트는 park/ 폴더에 있어요. 맨 앞 주소로 들어오면 바로 넘겨줘요 (#/guide 같은 뒷부분도 그대로). -->
+  <meta http-equiv="refresh" content="0; url=park/">
+  <script>location.replace("park/" + location.search + location.hash);</script>
 </head>
 <body>
-  <div id="notice"></div>
-  <div class="topbar"><div class="wrap">
-    <div class="info" id="topInfo"></div>
-    <div class="links"><a href="#/map">시설 지도</a><a href="#/visit/group">단체 문의</a><a href="#/qna">묻고 답하기</a></div>
-  </div></div>
-
-  <header class="header" id="header"><div class="wrap">
-    <a href="#/" class="logo" id="logo" aria-label="상상체험 키즈월드 홈"><small>상상체험</small><span>키즈월드</span></a>
-    <nav class="nav" id="nav">
-      <a href="#/about" data-nav="about">키즈월드 소개</a>
-      <a href="#/visit" data-nav="visit">방문 안내</a>
-      <a href="#/play" data-nav="play">놀이시설</a>
-      <a href="#/space" data-nav="space">휴게·편의</a>
-      <a href="#/qna" data-nav="qna">묻고 답하기</a>
-    </nav>
-    <a class="btn-ticket" id="ticketBtn" data-ticket target="_blank" rel="noopener">티켓 예매</a>
-    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
-  </div></header>
-
-  <main id="view"></main>
-
-  <footer class="footer"><div class="wrap">
-    <div class="top">
-      <a href="#/" class="logo"><small>상상체험</small><span>키즈월드</span></a>
-      <nav class="fnav">
-        <a href="#/about">소개</a><a href="#/visit">방문 안내</a><a href="#/play">놀이시설</a><a href="#/space">휴게·편의</a><a href="#/qna">묻고 답하기</a>
-      </nav>
-    </div>
-    <div class="bottom">
-      <div id="footInfo"></div>
-      <a href="admin.html">관리자</a>
-    </div>
-  </div></footer>
-
-  <div class="toast" id="toast"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="data/config.js?v=6"></script>
-  <script src="data/default.js?v=13"></script>
-  <script src="assets/js/store.js?v=15"></script>
-  <script src="assets/js/map.js?v=8"></script>
-  <script src="assets/js/app.js?v=11"></script>
+  <p><a href="park/">상상체험 키즈월드로 이동하기</a></p>
 </body>
 </html>
